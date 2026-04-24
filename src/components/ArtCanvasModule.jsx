@@ -319,6 +319,25 @@ function ArtCanvasModule() {
           <span className="preset-badge">{artPresets.find(p => p.id === activePreset)?.name}</span>
         </div>
       </div>
+      <div className="canvas-info-bar">
+        <div className="mapping-info-item">
+          <span className="mapping-icon">💓</span>
+          <span className="mapping-label">心率映射到</span>
+          <span className="mapping-value">色谱</span>
+          <span className="mapping-detail">
+            ({heartRate} bpm → 色相 {Math.round(((heartRate - 50) / 50) * 360)}°)
+          </span>
+        </div>
+        <div className="mapping-divider">|</div>
+        <div className="mapping-info-item">
+          <span className="mapping-icon">📈</span>
+          <span className="mapping-label">HRV 映射到</span>
+          <span className="mapping-value">图案复杂度</span>
+          <span className="mapping-detail">
+            ({hrvIndex} → {Math.round(3 + (hrvIndex / 100) * 12)} 层)
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

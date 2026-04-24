@@ -262,13 +262,14 @@
 
 .history-item {
   display: flex;
-  gap: 10px;
-  padding: 8px;
+  gap: 12px;
+  padding: 10px;
   background: rgba(15, 22, 38, 0.5);
   border: 1px solid rgba(0, 255, 255, 0.08);
-  border-radius: 6px;
-  margin-bottom: 6px;
+  border-radius: 8px;
+  margin-bottom: 8px;
   transition: all 0.2s ease;
+  align-items: center;
 }
 
 .history-item:hover {
@@ -276,13 +277,20 @@
   border-color: rgba(0, 255, 255, 0.15);
 }
 
-.history-preview {
-  width: 48px;
-  height: 48px;
+.history-preview-section {
+  display: flex;
+  gap: 8px;
   flex-shrink: 0;
-  position: relative;
+  align-items: center;
+}
+
+.history-preview {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
   border-radius: 6px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .preview-placeholder {
@@ -290,61 +298,96 @@
   height: 100%;
 }
 
-.preview-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+.preview-info {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.preview-pattern {
-  font-size: 0.5rem;
+.preview-pattern-label {
+  font-size: 0.7rem;
+  font-weight: 500;
   color: #e2e8f0;
-  text-align: center;
 }
 
-.history-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.history-timestamp {
-  font-size: 0.65rem;
-  color: #64748b;
-  margin-bottom: 4px;
-}
-
-.history-vitals {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-
-.vital-tag {
+.preview-color-label {
   font-size: 0.6rem;
-  padding: 2px 6px;
-  background: rgba(0, 255, 255, 0.05);
-  border-radius: 4px;
   color: #94a3b8;
 }
 
-.history-meta {
+.history-data-section {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.meta-info {
+.history-timestamp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timestamp-icon {
+  font-size: 0.7rem;
+}
+
+.history-timestamp {
+  font-size: 0.7rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.history-duration {
   font-size: 0.6rem;
   color: #64748b;
+  margin-left: auto;
+}
+
+.history-vitals-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vital-summary-item {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.vital-summary-icon {
+  font-size: 0.7rem;
+  margin-right: 2px;
+}
+
+.vital-summary-label {
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.vital-summary-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #00ffff;
+}
+
+.vital-summary-unit {
+  font-size: 0.55rem;
+  color: #64748b;
+}
+
+.vital-divider {
+  font-size: 0.6rem;
+  color: #475569;
 }
 
 .history-actions {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 

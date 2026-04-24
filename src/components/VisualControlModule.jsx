@@ -13,6 +13,12 @@ function VisualControlModule() {
     temperature,
   } = useBioSignal();
 
+  const getPatternTypeDescription = (value, min, max) => {
+    const patterns = ['粒子点', '多边形', '螺旋线', '波形', '分形'];
+    const index = Math.floor(((value - min) / (max - min)) * (patterns.length - 1));
+    return patterns[Math.min(Math.max(index, 0), patterns.length - 1)];
+  };
+
   const mappingOptions = [
     {
       category: '心率映射',
@@ -26,6 +32,11 @@ function VisualControlModule() {
           key: 'heartRateToSpeed',
           label: '映射到运动速度',
           description: `心率 ${heartRate} bpm → 速度 ${(0.5 + (heartRate / 100) * 1.5).toFixed(1)}x`,
+        },
+        {
+          key: 'heartRateToPatternType',
+          label: '映射到图案类型',
+          description: `心率 ${heartRate} bpm → 图案类型: ${getPatternTypeDescription(heartRate, 50, 100)}`,
         },
       ],
     },
@@ -51,6 +62,11 @@ function VisualControlModule() {
           key: 'temperatureToSpeed',
           label: '映射到运动速度',
           description: `体温 ${temperature}°C → 速度 ${(0.8 + ((temperature - 35.5) / 2) * 0.8).toFixed(1)}x`,
+        },
+        {
+          key: 'temperatureToPatternType',
+          label: '映射到图案类型',
+          description: `体温 ${temperature}°C → 图案类型: ${getPatternTypeDescription(temperature, 35.5, 37.5)}`,
         },
       ],
     },
@@ -119,7 +135,6 @@ function VisualControlModule() {
               <div
                 key={preset.id}
                 className={`preset-card ${activePreset === preset.id ? 'active' : ''}`}
-                onClick={() => setActivePreset(preset.id)}
               >
                 <div className="preset-colors">
                   {preset.colors.map((color, index) => (
@@ -138,10 +153,17 @@ function VisualControlModule() {
                   <span className="preset-tag">{preset.animation}</span>
                   <span className="preset-tag">{preset.complexity}</span>
                 </div>
-                {activePreset === preset.id && (
+                {activePreset === preset.id ? (
                   <div className="preset-active-indicator">
                     <span>✓ 已激活</span>
                   </div>
+                ) : (
+                  <button
+                    className="preset-switch-btn"
+                    onClick={() => setActivePreset(preset.id)}
+                  >
+                    切换
+                  </button>
                 )}
               </div>
             ))}

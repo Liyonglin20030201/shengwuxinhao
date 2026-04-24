@@ -93,6 +93,53 @@
   letter-spacing: 0.5px;
 }
 
+.signal-quality-section {
+  margin-bottom: 16px;
+}
+
+.quality-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(15, 22, 38, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.quality-bars {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+
+.quality-bar {
+  width: 6px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.quality-bar:nth-child(1) {
+  height: 12px;
+}
+
+.quality-bar:nth-child(2) {
+  height: 18px;
+}
+
+.quality-bar:nth-child(3) {
+  height: 24px;
+}
+
+.quality-bar.active {
+  box-shadow: 0 0 6px currentColor;
+}
+
+.quality-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 .signal-source-section {
   margin-bottom: 20px;
 }

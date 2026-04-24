@@ -15,6 +15,16 @@ function SignalInputModule() {
     temperature,
   } = useBioSignal();
 
+  const getSignalQuality = () => {
+    if (!isConnected) return { level: 0, label: '无信号', color: '#64748b' };
+    if (isCalibrating) return { level: 1, label: '校准中', color: '#facc15' };
+    if (hrvIndex > 80) return { level: 3, label: '信号优秀', color: '#4ade80' };
+    if (hrvIndex > 50) return { level: 2, label: '信号良好', color: '#22c55e' };
+    return { level: 1, label: '信号一般', color: '#facc15' };
+  };
+
+  const signalQuality = getSignalQuality();
+
   const canvasRef = useRef(null);
   const animationRef = useRef(null);
   const scrollOffsetRef = useRef(0);
@@ -133,6 +143,24 @@ function SignalInputModule() {
               height={120}
               className="ecg-canvas"
             />
+          </div>
+        </div>
+
+        <div className="signal-quality-section">
+          <div className="section-label">信号质量</div>
+          <div className="quality-indicator">
+            <div className="quality-bars">
+              {[1, 2, 3].map((level) => (
+                <div
+                  key={level}
+                  className={`quality-bar ${signalQuality.level >= level ? 'active' : ''}`}
+                  style={{ backgroundColor: signalQuality.level >= level ? signalQuality.color : '#334155' }}
+                />
+              ))}
+            </div>
+            <span className="quality-label" style={{ color: signalQuality.color }}>
+              {signalQuality.label}
+            </span>
           </div>
         </div>
 

@@ -14,9 +14,11 @@ const initialState = {
   signalMapping: {
     heartRateToHue: true,
     heartRateToSpeed: false,
+    heartRateToPatternType: false,
     hrvToComplexity: true,
     temperatureToHue: false,
     temperatureToSpeed: true,
+    temperatureToPatternType: true,
   },
   activePreset: 'neon-pulse',
   history: [],

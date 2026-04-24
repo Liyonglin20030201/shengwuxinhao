@@ -172,44 +172,57 @@ function DataSessionModule() {
             ) : (
               history.map((item) => (
                 <div key={item.id} className="history-item">
-                  <div className="history-preview">
-                    <div
-                      className="preview-placeholder"
-                      style={{
-                        background: getPreviewGradient(item.colorScheme),
-                      }}
-                    />
-                    <div className="preview-overlay">
-                      <span className="preview-pattern">
+                  <div className="history-preview-section">
+                    <div className="history-preview">
+                      <div
+                        className="preview-placeholder"
+                        style={{
+                          background: getPreviewGradient(item.colorScheme),
+                        }}
+                      />
+                    </div>
+                    <div className="preview-info">
+                      <div className="preview-pattern-label">
                         {patternTypeMap[item.patternType] || item.patternType}
-                      </span>
+                      </div>
+                      <div className="preview-color-label">
+                        {colorSchemeMap[item.colorScheme] || item.colorScheme}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="history-info">
-                    <div className="history-timestamp">
-                      {formatTimestamp(item.timestamp)}
-                    </div>
-                    
-                    <div className="history-vitals">
-                      <span className="vital-tag">
-                        💓 {item.heartRate} bpm
+                  <div className="history-data-section">
+                    <div className="history-timestamp-row">
+                      <span className="timestamp-icon">🕐</span>
+                      <span className="history-timestamp">
+                        {formatTimestamp(item.timestamp)}
                       </span>
-                      <span className="vital-tag">
-                        📈 {item.hrvIndex}
-                      </span>
-                      <span className="vital-tag">
-                        🌡️ {item.temperature}°C
+                      <span className="history-duration">
+                        ⏱️ {formatDuration(item.duration)}
                       </span>
                     </div>
 
-                    <div className="history-meta">
-                      <span className="meta-info">
-                        🎨 {colorSchemeMap[item.colorScheme] || item.colorScheme}
-                      </span>
-                      <span className="meta-info">
-                        ⏱️ {formatDuration(item.duration)}
-                      </span>
+                    <div className="history-vitals-summary">
+                      <div className="vital-summary-item">
+                        <span className="vital-summary-icon">💓</span>
+                        <span className="vital-summary-label">心率</span>
+                        <span className="vital-summary-value">{item.heartRate}</span>
+                        <span className="vital-summary-unit">bpm</span>
+                      </div>
+                      <div className="vital-divider">|</div>
+                      <div className="vital-summary-item">
+                        <span className="vital-summary-icon">📈</span>
+                        <span className="vital-summary-label">HRV</span>
+                        <span className="vital-summary-value">{item.hrvIndex}</span>
+                        <span className="vital-summary-unit">ms</span>
+                      </div>
+                      <div className="vital-divider">|</div>
+                      <div className="vital-summary-item">
+                        <span className="vital-summary-icon">🌡️</span>
+                        <span className="vital-summary-label">体温</span>
+                        <span className="vital-summary-value">{item.temperature}</span>
+                        <span className="vital-summary-unit">°C</span>
+                      </div>
                     </div>
                   </div>
 

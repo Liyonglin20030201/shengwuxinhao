@@ -218,6 +218,26 @@
   color: #4ade80;
 }
 
+.preset-switch-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  padding: 3px 10px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.15);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-switch-btn:hover {
+  background: rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
 .quick-controls {
   display: flex;
   flex-direction: column;
