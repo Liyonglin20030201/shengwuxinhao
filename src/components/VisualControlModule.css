@@ -1,0 +1,263 @@
+.visual-control-module {
+  display: flex;
+  flex-direction: column;
+}
+
+.mapping-section,
+.presets-section,
+.quick-controls-section {
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.section-icon {
+  font-size: 1rem;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.section-description {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 12px;
+  padding-left: 24px;
+}
+
+.mapping-category {
+  margin-bottom: 16px;
+}
+
+.category-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding-left: 24px;
+}
+
+.mapping-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mapping-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(15, 22, 38, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 24px;
+}
+
+.mapping-item:hover {
+  background: rgba(0, 255, 255, 0.05);
+  border-color: rgba(0, 255, 255, 0.2);
+}
+
+.mapping-item.active {
+  background: linear-gradient(90deg, rgba(0, 255, 255, 0.08) 0%, rgba(255, 0, 255, 0.08) 100%);
+  border-color: rgba(0, 255, 255, 0.3);
+}
+
+.mapping-toggle {
+  padding-top: 2px;
+}
+
+.toggle-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.toggle-switch.on {
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+}
+
+.toggle-switch.off {
+  background: #334155;
+}
+
+.toggle-thumb {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-switch.on .toggle-thumb {
+  left: 19px;
+}
+
+.toggle-switch.off .toggle-thumb {
+  left: 3px;
+}
+
+.mapping-info {
+  flex: 1;
+}
+
+.mapping-label {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+
+.mapping-description {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.presets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 24px;
+}
+
+.preset-card {
+  padding: 12px;
+  background: rgba(15, 22, 38, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.preset-card:hover {
+  background: rgba(0, 255, 255, 0.05);
+  border-color: rgba(0, 255, 255, 0.2);
+}
+
+.preset-card.active {
+  background: linear-gradient(90deg, rgba(0, 255, 255, 0.1) 0%, rgba(255, 0, 255, 0.1) 100%);
+  border-color: rgba(0, 255, 255, 0.4);
+}
+
+.preset-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+}
+
+.preset-colors {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.preset-color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.preset-info {
+  margin-bottom: 6px;
+}
+
+.preset-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+
+.preset-desc {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.preset-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.preset-tag {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  padding: 2px 6px;
+  background: rgba(0, 255, 255, 0.05);
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.preset-active-indicator {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 0.65rem;
+  color: #4ade80;
+}
+
+.quick-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+}
+
+.quick-control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.control-visual {
+  height: 8px;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.control-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.control-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: #64748b;
+}
+
+.control-current {
+  color: #00ffff;
+  font-weight: 600;
+}
